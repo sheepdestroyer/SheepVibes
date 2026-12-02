@@ -23,7 +23,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
-          persist-credentials: false
           fetch-depth: 2
 
       - name: Determine affected suites
@@ -71,8 +70,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-        with:
-          persist-credentials: false
 
       - name: Set up Python 3.15
         uses: actions/setup-python@v7
