@@ -265,7 +265,7 @@ def test_reorder_feeds_within_same_tab(page: Page, live_server: str):
     )
 
     # Wait for the reorder request to be recorded
-    page.wait_for_function("() => document.querySelectorAll('.feed-widget')[0].dataset.feedId === '30'")
+    page.wait_for_function("() => document.querySelectorAll('.feed-widget')[0]?.dataset.feedId === '30'")
 
     # Verify DOM order updated to [30, 10, 20]
     new_ids = page.evaluate(
@@ -304,7 +304,7 @@ def test_reorder_feeds_after_position(page: Page, live_server: str):
         position="after",
     )
 
-    page.wait_for_function("() => document.querySelectorAll('.feed-widget')[1].dataset.feedId === '10'")
+    page.wait_for_function("() => document.querySelectorAll('.feed-widget')[1]?.dataset.feedId === '10'")
 
     new_ids = page.evaluate(
         "() => Array.from(document.querySelectorAll('.feed-widget')).map(w => w.dataset.feedId)"
@@ -416,7 +416,7 @@ def test_reorder_api_failure_rollback(page: Page, live_server: str):
     expect(toast).to_be_visible()
 
     # The tab feeds should be reloaded back to original order [10, 20, 30]
-    page.wait_for_function("() => document.querySelectorAll('.feed-widget')[0].dataset.feedId === '10'")
+    page.wait_for_function("() => document.querySelectorAll('.feed-widget')[0]?.dataset.feedId === '10'")
     current_ids = page.evaluate(
         "() => Array.from(document.querySelectorAll('.feed-widget')).map(w => w.dataset.feedId)"
     )
