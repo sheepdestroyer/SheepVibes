@@ -11,4 +11,4 @@ redis
 Flask-CORS
 filelock==4.2.10
 defusedxml==0.7.1  # Required for secure XML parsing (prevents XXE attacks)
-httpx[http2]>=0.28.1
+httpx[http2]>=0.29.0
